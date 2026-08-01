@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    id="meta-description"
+    name="description"
+    content="CinéVora: catálogo internacional, moderno y responsivo para descubrir películas."
+  >
+  <title>CinéVora | Descubre tu próxima película</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js?v=localized-services"></script>
+</head>
+
+<body>
+  <a class="skip-link" id="skip-link" href="#catalogo">Saltar al catálogo</a>
+
+  <header class="site-header">
+    <nav class="navbar container" id="main-navigation" aria-label="Navegación principal">
+      <a class="brand" id="brand-link" href="#inicio" aria-label="CinéVora, volver al inicio">
+        <span class="brand__icon" aria-hidden="true">▶</span>
+        <span>Ciné<span>Vora</span></span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="main-menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-menu" id="main-menu">
+        <button class="nav-link is-active" type="button" data-view="all">
+          <span id="nav-home-label">Inicio</span>
+        </button>
+        <button class="nav-link" type="button" data-view="newest">
+          <span id="nav-new-label">Estrenos</span>
+        </button>
+        <button class="nav-link" type="button" data-view="top">
+          <span id="nav-top-label">Mejor valoradas</span>
+        </button>
+        <button class="nav-link" type="button" data-view="favorites">
+          <span id="nav-favorites-label">Favoritos</span>
+          <span class="nav-badge" id="favorite-count" aria-label="0 favoritos">0</span>
+        </button>
+      </div>
+
+      <div class="language-picker" id="language-picker">
+        <button
+          class="international-button"
+          id="international-button"
+          type="button"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="language-menu"
+        >
+          <span class="international-button__globe" aria-hidden="true">🌐</span>
+          <span id="international-label">Internacional</span>
+          <span class="international-button__code" id="current-language-code">ES</span>
+        </button>
+
+        <section
+          class="language-menu"
+          id="language-menu"
+          aria-labelledby="language-menu-title"
+          hidden
+        >
+          <div class="language-menu__header">
+            <div>
+              <h2 id="language-menu-title">Selecciona un idioma</h2>
+              <p id="language-menu-hint">
+                La interfaz responde inmediatamente. El catálogo se actualiza de forma asíncrona.
+              </p>
+            </div>
+            <button
+              class="language-menu__close"
+              id="language-menu-close"
+              type="button"
+              aria-label="Cerrar"
+            >×</button>
+          </div>
+
+          <label class="language-search">
+            <span aria-hidden="true">⌕</span>
+            <span class="sr-only">Buscar idioma</span>
+            <input
+              id="language-search"
+              type="search"
+              placeholder="Buscar idioma…"
+              autocomplete="off"
+            >
+          </label>
+
+          <div
+            class="language-list"
+            id="language-list"
+            role="menu"
+            aria-label="Idiomas disponibles"
+          ></div>
+        </section>
+      </div>
+
+      <button class="profile-button" id="profile-button" type="button" aria-label="Perfil de demostración">
+        <span aria-hidden="true">MV</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero__backdrop" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <p class="eyebrow" id="hero-eyebrow">Tu próxima historia comienza aquí</p>
+
+        <h1 id="hero-title">
+          <span class="hero__title-main" id="hero-title-line-1">Explora. Descubre.</span><br>
+          <span class="hero__title-accent" id="hero-title-line-2">Vive el cine.</span>
+        </h1>
+
+        <p class="hero__copy" id="hero-copy">
+          Encuentra películas por género, año o valoración y guarda tus favoritas durante la sesión.
+        </p>
+
+        <div class="hero__actions">
+          <a class="button button--primary" href="#catalogo">
+            <span id="explore-label">Explorar catálogo</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <button class="button button--ghost" id="surprise-button" type="button">
+            <span aria-hidden="true">✦</span>
+            <span id="surprise-label">Sorpréndeme</span>
+          </button>
+        </div>
+
+        <dl class="hero__stats" id="hero-stats" aria-label="Resumen del catálogo">
+          <div>
+            <dt id="movie-total">0</dt>
+            <dd id="movies-stat-label">Películas</dd>
+          </div>
+          <div>
+            <dt id="genre-total">0</dt>
+            <dd id="genres-stat-label">Géneros</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalogo" aria-labelledby="catalog-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" id="catalog-eyebrow">Catálogo seleccionado</p>
+            <h2 id="catalog-title">Películas populares</h2>
+          </div>
+          <p class="results-summary" id="results-summary" aria-live="polite">
+            Preparando catálogo…
+          </p>
+        </div>
+
+        <div class="toolbar" id="catalog-toolbar" aria-label="Filtros del catálogo">
+          <label class="search-box">
+            <span class="sr-only" id="search-sr-label">Buscar película</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+              <path d="m21 21-4.35-4.35m2.35-5.15A7.5 7.5 0 1 1 4 11.5a7.5 7.5 0 0 1 15 0Z"/>
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Buscar por título, género o director…"
+              autocomplete="off"
+            >
+          </label>
+
+          <label class="select-control">
+            <span class="sr-only" id="genre-filter-sr-label">Filtrar por género</span>
+            <select id="genre-filter"></select>
+          </label>
+
+          <label class="select-control">
+            <span class="sr-only" id="sort-filter-sr-label">Ordenar películas</span>
+            <select id="sort-filter"></select>
+          </label>
+
+          <button class="filter-reset" id="reset-filters" type="button">
+            Limpiar filtros
+          </button>
+        </div>
+
+        <div
+          class="genre-chips"
+          id="genre-chips"
+          aria-label="Accesos rápidos por género"
+        ></div>
+
+        <section
+          class="resilience-panel"
+          id="resilience-panel"
+          aria-labelledby="resilience-title"
+        >
+          <div class="resilience-panel__heading">
+            <div>
+              <p class="eyebrow" id="resilience-eyebrow">
+                Laboratorio de resiliencia
+              </p>
+              <h3 id="resilience-title">Servicios asíncronos</h3>
+              <p id="resilience-copy">
+                Catálogo, reseñas y promociones se orquestan en paralelo con degradación controlada.
+              </p>
+            </div>
+
+            <button
+              class="button button--ghost resilience-panel__reload"
+              id="reload-services"
+              type="button"
+            >
+              <span aria-hidden="true">↻</span>
+              <span id="reload-services-label">Recargar servicios</span>
+            </button>
+          </div>
+
+          <div
+            class="service-status-grid"
+            aria-label="Estado de servicios backend simulados"
+            aria-live="polite"
+          >
+            <article
+              class="service-status is-pending"
+              data-service-card="catalog"
+            >
+              <span class="service-status__indicator" aria-hidden="true"></span>
+              <div>
+                <strong id="service-catalog-label">Catálogo de películas</strong>
+                <span data-service-state>Consultando…</span>
+              </div>
+              <small data-service-time>—</small>
+            </article>
+
+            <article
+              class="service-status is-pending"
+              data-service-card="reviews"
+            >
+              <span class="service-status__indicator" aria-hidden="true"></span>
+              <div>
+                <strong id="service-reviews-label">Reseñas de usuarios</strong>
+                <span data-service-state>Consultando…</span>
+              </div>
+              <small data-service-time>—</small>
+            </article>
+
+            <article
+              class="service-status is-pending"
+              data-service-card="promotions"
+            >
+              <span class="service-status__indicator" aria-hidden="true"></span>
+              <div>
+                <strong id="service-promotions-label">Anuncios promocionales</strong>
+                <span data-service-state>Consultando…</span>
+              </div>
+              <small data-service-time>—</small>
+            </article>
+          </div>
+
+          <div class="resilience-content-grid">
+            <article
+              class="resilience-content promotion-card"
+              id="promotion-service-content"
+            ></article>
+
+            <article
+              class="resilience-content"
+              id="reviews-service-content"
+            ></article>
+          </div>
+
+          <p
+            class="cache-feedback"
+            id="cache-status"
+            aria-live="polite"
+          >
+            Caché privado de géneros preparado.
+          </p>
+        </section>
+
+        <div class="loading-state" id="loading-state" role="status" aria-live="polite">
+          <div class="spinner" aria-hidden="true"></div>
+          <p id="loading-title">Consultando el catálogo de CinéVora…</p>
+          <span id="loading-subtitle">Simulando latencia de red</span>
+        </div>
+
+        <div
+          class="movie-grid"
+          id="movie-grid"
+          aria-live="polite"
+          aria-busy="true"
+        ></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <span aria-hidden="true">⌕</span>
+          <h3 id="empty-title">No encontramos coincidencias</h3>
+          <p id="empty-copy">Prueba con otro título, género o criterio de ordenamiento.</p>
+          <button class="button button--primary" id="empty-reset" type="button">
+            <span id="empty-reset-label">Ver todas las películas</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <a class="brand brand--footer" href="#inicio">
+        <span class="brand__icon" aria-hidden="true">▶</span>
+        <span>Ciné<span>Vora</span></span>
+      </a>
+      <p id="footer-project">
+        Proyecto demostrativo de manipulación del DOM, eventos, clausuras y asincronía.
+      </p>
+      <p id="footer-api">
+        Este producto utiliza la API de TMDB, pero no está respaldado ni certificado por TMDB.
+      </p>
+    </div>
+  </footer>
+
+  <div class="modal" id="movie-modal" aria-hidden="true">
+    <div class="modal__overlay" data-close-modal></div>
+
+    <section
+      class="modal__dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      aria-describedby="modal-synopsis"
+      tabindex="-1"
+    >
+      <button class="modal__close" type="button" data-close-modal aria-label="Cerrar detalles">×</button>
+
+      <div class="modal__poster-wrap">
+        <img id="modal-poster" class="modal__poster" src="" alt="">
+        <div class="modal__poster-shade"></div>
+      </div>
+
+      <div class="modal__content">
+        <div class="modal__meta-top">
+          <span class="rating-badge" id="modal-rating"></span>
+          <span id="modal-year"></span>
+          <span aria-hidden="true">•</span>
+          <span id="modal-duration"></span>
+        </div>
+
+        <h2 id="modal-title"></h2>
+        <div class="modal__genres" id="modal-genres"></div>
+        <p id="modal-synopsis"></p>
+
+        <dl class="movie-details">
+          <div>
+            <dt id="modal-director-label">Dirección</dt>
+            <dd id="modal-director"></dd>
+          </div>
+          <div>
+            <dt id="modal-language-label">Idioma</dt>
+            <dd id="modal-language"></dd>
+          </div>
+        </dl>
+
+        <div class="modal__actions">
+          <button class="button button--primary" id="modal-favorite" type="button">
+            <span aria-hidden="true">♡</span>
+            <span>Agregar a favoritos</span>
+          </button>
+          <button class="button button--ghost" type="button" data-close-modal>
+            <span id="modal-close-label">Cerrar</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript-message">
+      Esta aplicación necesita JavaScript para construir dinámicamente el catálogo.
+    </div>
+  </noscript>
+</body>
+</html>
