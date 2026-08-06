@@ -1,0 +1,11 @@
+import type { Promotion } from "../models/promotion.model.js";
+import type { Review } from "../models/review.model.js";
+import type { GenreFilterResult } from "../services/movie-filter-cache.service.js";
+import type { ServiceName, ServiceStatus } from "../services/platform-orchestrator.service.js";
+type Translator = (key: string, replacements?: Readonly<Record<string, string | number>>) => string;
+export declare function setServicesLoading(serviceCards: Readonly<Record<ServiceName, HTMLElement | null>>, t: Translator): void;
+export declare function renderServiceStatuses(statuses: Readonly<Record<ServiceName, ServiceStatus>>, serviceCards: Readonly<Record<ServiceName, HTMLElement | null>>, t: Translator): void;
+export declare function renderReviews(reviews: readonly Review[], container: HTMLElement, t: Translator): void;
+export declare function renderPromotion(promotion: Promotion | null, container: HTMLElement, t: Translator, onAction: () => void): void;
+export declare function renderCacheFeedback(result: GenreFilterResult, element: HTMLElement, t: Translator): void;
+export {};
